@@ -1,0 +1,6 @@
+# 18. Reject zero batch size
+
+batch_size = int(config.get("batch_size", 1))
+
+if batch_size == 0:
+    raise ValueError("Batch size cannot be zero")
