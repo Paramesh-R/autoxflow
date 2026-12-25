@@ -1,0 +1,28 @@
+# 23. Validate numeric condition operands
+
+import math
+
+def to_number(value):
+    try:
+        number = float(value)
+    except (ValueError, TypeError) as exc:
+        raise ValueError(
+            f"Invalid numeric operand: {value!r}"
+        ) from exc
+
+    if not math.isfinite(number):
+        raise ValueError("Non-finite numeric operand")
+
+    return number
+
+Replace numeric comparisons:
+if operator == "greater_than":
+    return to_number(item_val) > to_number(value)
+
+if operator == "less_than":
+    return to_number(item_val) < to_number(value)
+
+if operator == "greater_than_or_equal":
+    return to_number(item_val) >= to_number(value)
+
+if operator == "less_than_or_equal":
