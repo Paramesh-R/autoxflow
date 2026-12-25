@@ -1,0 +1,6 @@
+# 19. Reject negative batch size
+
+if batch_size < 0:
+    raise ValueError("Batch size cannot be negative")
+
+Fixes 18 and 19 can be combined into a single batch_size <= 0 validation.
